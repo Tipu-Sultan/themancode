@@ -2,8 +2,8 @@
 
 import { motion, useAnimation } from "framer-motion";
 import { Github, Linkedin, Mail, Instagram, FileText } from "lucide-react"; // Added FileText for resume icon
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import ProfilePhoto from "@/components/home/ProfilePhoto";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -334,24 +334,10 @@ export default function HeroSection() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative mx-auto"
           >
-            <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
-              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-pink-500/20 to-purple-500/20 dark:from-yellow-400/30 dark:via-pink-400/30 dark:to-purple-400/30 rounded-full animate-pulse opacity-50" />
-              <Image
-                src="/assets/myself.jpg"
-                alt="Profile"
-                fill
-                className="rounded-full object-cover border-4 border-gradient-to-r from-blue-500/20 to-purple-500/20 dark:from-blue-400/30 dark:to-purple-400/30 shadow-xl hover:shadow-2xl transition-all duration-300 z-10"
-              />
-              <motion.div
-                variants={stickerVariants}
-                initial="initial"
-                animate="animate"
-                transition={{ delay: 0.3 }}
-                className="absolute -bottom-2 -right-2 bg-yellow-500/20 dark:bg-yellow-400/30 text-yellow-600 dark:text-yellow-300 px-3 py-1 rounded-lg shadow-md rotate-[8deg] z-20"
-              >
-                <span className="text-xs font-semibold">Available!</span>
-              </motion.div>
-            </div>
+            {/* Alive profile photo: head turns toward the cursor in 3D,
+                with parallax glow/sticker and a following glare.
+                See components/home/ProfilePhoto.jsx */}
+            <ProfilePhoto />
           </motion.div>
         </div>
       </div>
