@@ -6,7 +6,7 @@ import SkillsSection from "@/components/home/SkillsSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-[#FAF9F6] text-neutral-900 dark:bg-neutral-950 dark:text-white">
       <HeroSection />
       <ProjectsServer />
       <SkillsSection />

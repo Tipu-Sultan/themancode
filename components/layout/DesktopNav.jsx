@@ -31,7 +31,7 @@ export default function DesktopNav({ navItems,user,status,handleSignIn,setShowSi
             >
               {item.label}
               <span
-                className={`absolute -bottom-1 left-0 h-[2px] bg-primary transition-all ${
+                className={`absolute -bottom-1 left-0 h-[2px] bg-emerald-600 transition-all ${
                   isActiveLink(item.href) ? 'w-full' : 'w-0 group-hover:w-full'
                 }`}
               />

@@ -59,12 +59,15 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="border-b sticky top-0 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-50 ">
+      <nav className="sticky top-0 z-50 border-b border-stone-200/80 bg-[#FAF9F6]/95 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/95">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link href="/" className="text-xl font-bold">
-              Tipu.Sultan
+            <Link
+              href="/"
+              className="text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white"
+            >
+              Tipu<span className="text-emerald-600">.</span>Sultan
             </Link>
 
             {/* Mobile/Tablet Right Section */}

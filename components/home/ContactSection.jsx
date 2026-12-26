@@ -9,100 +9,90 @@ export default function ContactSection() {
   const phoneNumber = '9919408817';
   const email = 'themancode7@gmail.com';
 
-  // Animation variants for buttons
-  const buttonVariants = {
-    hover: { scale: 1.05, transition: { duration: 0.2 } },
-    tap: { scale: 0.95 },
-  };
+  const outlineClass =
+    'h-12 rounded-full border-neutral-700 bg-transparent px-6 text-base font-medium text-white transition hover:border-white hover:bg-transparent hover:text-white';
 
   return (
-    <section className="py-12 md:py-16">
-      <div className="container max-w-7xl mx-auto px-4">
+    <section className="pb-16 pt-2 md:pb-24">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="rounded-2xl border border-border bg-card p-6 text-center sm:p-6 sm:p-8 md:p-12"
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-3xl bg-neutral-950 px-6 py-12 text-white dark:border dark:border-neutral-800 dark:bg-neutral-900 sm:px-10 md:px-14 md:py-16"
         >
-          <div className="space-y-8">
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
-              Ready to Collaborate?
-            </h2>
-            <div className="mx-auto h-[3px] w-16 rounded-full bg-emerald-600" />
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Have a project in mind, or a role that fits? Send a message — I usually reply within a day.
+          {/* Quiet dot texture in the corner */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-4 -top-4 h-40 w-40 text-neutral-800"
+            style={{
+              backgroundImage:
+                'radial-gradient(currentColor 1.5px, transparent 1.5px)',
+              backgroundSize: '18px 18px',
+            }}
+          />
+
+          <div className="relative">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
+              <span className="font-mono text-sm font-bold tracking-normal text-emerald-400">
+                03
+              </span>
+              <span className="h-px w-10 bg-neutral-700" />
+              Contact
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
-              <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                <Button
-                  size="lg"
-                  className="group rounded-full bg-neutral-900 px-6 py-3 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
-                >
-                  <Link href="/contact" className="flex items-center gap-2">
-                    Contact Me
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </Button>
-              </motion.div>
 
-              <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-6 py-3"
-                >
-                  <a
-                    href={`https://wa.me/${phoneNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <MessageSquare className="w-4 h-4" /> WhatsApp
-                  </a>
-                </Button>
-              </motion.div>
+            <h2 className="mt-5 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+              Ready to collaborate<span className="text-emerald-500">?</span>
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+              Have a project in mind, or a role that fits? Send a message — I
+              usually reply within a day.
+            </p>
 
-              <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-6 py-3"
-                >
-                  <a href={`tel:${phoneNumber}`} className="flex items-center gap-2">
-                    <Phone className="w-4 h-4" /> Call Me
-                  </a>
-                </Button>
-              </motion.div>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="group h-12 rounded-full bg-emerald-600 px-7 text-base font-semibold text-white transition hover:bg-emerald-500"
+              >
+                <Link href="/contact">
+                  Contact Me
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
 
-              <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-6 py-3"
+              <Button asChild size="lg" variant="outline" className={outlineClass}>
+                <a
+                  href={`https://wa.me/${phoneNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <a href={`mailto:${email}`} className="flex items-center gap-2">
-                    <Mail className="w-4 h-4" /> Email Me
-                  </a>
-                </Button>
-              </motion.div>
+                  <MessageSquare className="mr-2 h-4 w-4" /> WhatsApp
+                </a>
+              </Button>
 
-              <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-6 py-3"
+              <Button asChild size="lg" variant="outline" className={outlineClass}>
+                <a href={`tel:${phoneNumber}`}>
+                  <Phone className="mr-2 h-4 w-4" /> Call Me
+                </a>
+              </Button>
+
+              <Button asChild size="lg" variant="outline" className={outlineClass}>
+                <a href={`mailto:${email}`}>
+                  <Mail className="mr-2 h-4 w-4" /> Email Me
+                </a>
+              </Button>
+
+              <Button asChild size="lg" variant="outline" className={outlineClass}>
+                <a
+                  href={`https://meet.google.com/new?email=${email}`}
+                  target="_blank"
+                  rel="noopener bothreferrer"
                 >
-                  <a
-                    href={`https://meet.google.com/new?email=${email}`}
-                    target="_blank"
-                    rel="noopener bothreferrer"
-                    className="flex items-center gap-2"
-                  >
-                    <Video className="w-4 h-4" /> Schedule a Meet
-                  </a>
-                </Button>
-              </motion.div>
+                  <Video className="mr-2 h-4 w-4" /> Schedule a Meet
+                </a>
+              </Button>
             </div>
           </div>
         </motion.div>

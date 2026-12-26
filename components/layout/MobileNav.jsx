@@ -3,12 +3,19 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Home, Folder, Book, Code, Mail, Menu, User, Shield, MenuIcon, Video } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function MobileNav({ navItems, setIsOpen, user }) {
+  const pathname = usePathname();
+
+  const isActive = (href) =>
+    href === '/' ? pathname === '/' : pathname?.startsWith(href);
+  // Contact lives in the sheet, so the Menu button carries its active state.
+  const menuActive = isActive('/contact') || isActive('/admin');
   const iconMap = {
     Home: <Home className="h-5 w-5" />,
     Projects: <Folder className="h-5 w-5" />,
@@ -25,25 +32,46 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
   };
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur border-t z-50">
-      <div className="flex justify-around items-center py-3">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-stone-200 bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.06)] dark:border-neutral-800 dark:bg-neutral-950 lg:hidden"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+    >
+      <div className="flex items-center justify-around px-1 py-2">
         {/* Main Navigation Items */}
-        {navItems.slice(0, 5).map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="flex flex-col items-center text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors p-2"
-          >
-            {iconMap[item.label]}
-            <span className="text-xs mt-1">{item.label}</span>
-          </Link>
-        ))}
+        {navItems.slice(0, 5).map((item) => {
+          const active = isActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              className={`flex min-w-[3.5rem] flex-col items-center rounded-xl px-2 py-1.5 transition-colors ${
+                active
+                  ? 'bg-emerald-50 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
+                  : 'text-stone-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+              }`}
+            >
+              {iconMap[item.label]}
+              <span className="mt-1 text-[11px] leading-none">{item.label}</span>
+              <span
+                aria-hidden="true"
+                className={`mt-1 h-1 w-1 rounded-full ${
+                  active ? 'bg-emerald-600' : 'bg-transparent'
+                }`}
+              />
+            </Link>
+          );
+        })}
 
         {/* Conditional User/Admin Button */}
         <Sheet>
           <SheetTrigger asChild>
             <button
-              className="flex flex-col items-center text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors p-2"
+              className={`flex min-w-[3.5rem] flex-col items-center rounded-xl px-2 py-1.5 transition-colors ${
+                menuActive
+                  ? 'bg-emerald-50 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
+                  : 'text-stone-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+              }`}
               onClick={() => setIsOpen(true)}
             >
               {user && user.isAdmin ? (
@@ -56,11 +84,17 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
                   </AvatarFallback>
                 </Avatar>
               )}
-              <span className="text-xs mt-1">{user && user.isAdmin ? 'Admin' : 'Menu'}</span>
+              <span className="mt-1 text-[11px] leading-none">{user && user.isAdmin ? 'Admin' : 'Menu'}</span>
+              <span
+                aria-hidden="true"
+                className={`mt-1 h-1 w-1 rounded-full ${
+                  menuActive ? 'bg-emerald-600' : 'bg-transparent'
+                }`}
+              />
             </button>
           </SheetTrigger>
 
-          <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white dark:bg-gray-900">
+          <SheetContent side="right" className="w-[300px] bg-white dark:bg-neutral-950 sm:w-[400px]">
             <div className="py-6 space-y-6">
               {/* User Info */}
               <div className="flex items-center gap-3 px-4">
@@ -84,7 +118,11 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
                   <motion.div key={item.href} variants={itemVariants} initial="hidden" animate="visible">
                     <Link
                       href={item.href}
-                      className="block px-4 py-3 text-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-indigo-100 dark:hover:bg-indigo-900 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-md transition-colors flex items-center gap-3"
+                      className={`flex items-center gap-3 rounded-md px-4 py-3 text-lg font-medium transition-colors ${
+                        isActive(item.href)
+                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
+                          : 'text-neutral-700 hover:bg-stone-100 hover:text-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-900 dark:hover:text-white'
+                      }`}
                       onClick={() => setIsOpen(false)}
                     >
                       {iconMap[item.label]}
@@ -98,7 +136,7 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
                   <motion.div variants={itemVariants} initial="hidden" animate="visible">
                     <Link
                       href="/admin/dashboard"
-                      className="block px-4 py-3 text-lg font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900 rounded-md transition-colors flex items-center gap-3"
+                      className="flex items-center gap-3 rounded-md px-4 py-3 text-lg font-medium text-emerald-700 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950"
                       onClick={() => setIsOpen(false)}
                     >
                       <Shield className="h-5 w-5" />
@@ -112,7 +150,7 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
               <div className="pt-4 border-t">
                 <Button
                   variant="outline"
-                  className="w-full text-indigo-600 dark:text-indigo-400 border-indigo-300 dark:border-indigo-700 hover:bg-indigo-100 dark:hover:bg-indigo-900"
+                  className="w-full border-emerald-700 text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800 dark:border-emerald-600 dark:text-emerald-400 dark:hover:bg-emerald-950"
                   asChild
                 >
                   <Link href="/contact" onClick={() => setIsOpen(false)}>

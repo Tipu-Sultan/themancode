@@ -71,7 +71,7 @@ export default function ProfilePhoto() {
   const shadow = useTransform(
     [smoothX, smoothY],
     ([x, y]) =>
-      `${-x * 26}px ${26 + Math.abs(y) * 14}px 55px rgba(88, 28, 135, 0.38)`
+      `${-x * 26}px ${26 + Math.abs(y) * 14}px 55px rgba(6, 78, 59, 0.35)`
   );
 
   useEffect(() => {
@@ -171,7 +171,7 @@ export default function ProfilePhoto() {
           className="relative w-full h-full rounded-full"
         >
           {/* Gradient ring */}
-          <div className="absolute inset-0 rounded-full border border-border bg-background p-[5px] shadow-sm">
+          <div className="absolute inset-0 rounded-full border border-stone-200 bg-white p-[5px] shadow-sm dark:border-neutral-700 dark:bg-neutral-900">
             <div className="relative w-full h-full rounded-full overflow-hidden bg-background">
               {/* Photo, slightly oversized so its counter-drift never
                   reveals an edge inside the circle */}
@@ -205,9 +205,12 @@ export default function ProfilePhoto() {
         animate={{ opacity: 1, rotate: 8, scale: 1 }}
         transition={{ delay: 0.3, duration: 0.5, type: "spring", bounce: 0.4 }}
         style={{ x: stickerX, y: stickerY }}
-        className="absolute -bottom-2 right-2 z-20 rounded-full border border-border bg-background px-3 py-1 shadow-sm"
+        className="absolute -bottom-2 right-2 z-20 rounded-full bg-emerald-700 px-3.5 py-1.5 text-white shadow-md"
       >
-        <span className="text-xs font-medium">Available for work</span>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+          Available for work
+        </span>
       </motion.div>
     </div>
   );
