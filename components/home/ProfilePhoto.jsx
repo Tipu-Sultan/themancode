@@ -128,10 +128,9 @@ export default function ProfilePhoto() {
       window.addEventListener("pointermove", onPointerMove, { passive: true });
       document.documentElement.addEventListener("pointerleave", onPointerLeave);
       armIdleSway();
-    } else {
-      // Touch device: no cursor to follow, so sway on its own.
-      startSway();
     }
+    // Touch devices: no cursor to follow and a permanent rAF sway loop
+    // costs battery/CPU on phones, so the photo rests (CSS float only).
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);

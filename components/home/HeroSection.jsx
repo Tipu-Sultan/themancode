@@ -89,7 +89,7 @@ export default function HeroSection() {
               initial="initial"
               animate="animate"
               custom={0}
-              className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-stone-500 dark:text-neutral-400"
+              className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-stone-600 dark:text-neutral-400"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-600" />
               Full-stack developer
@@ -223,7 +223,7 @@ export default function HeroSection() {
               custom={0.46}
               className="mt-10 border-t border-stone-200 pt-6 dark:border-neutral-800"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-stone-500 dark:text-neutral-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-stone-600 dark:text-neutral-400">
                 Core stack
               </p>
               <ul className="mt-3 flex flex-wrap justify-center gap-2 md:justify-start">

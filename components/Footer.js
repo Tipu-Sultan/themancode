@@ -37,7 +37,7 @@ export default function Footer() {
 
           <nav aria-label="Footer" className="flex gap-16">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
                 Pages
               </p>
               <ul className="mt-3 space-y-2.5">
@@ -54,7 +54,7 @@ export default function Footer() {
               </ul>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
                 Elsewhere
               </p>
               <ul className="mt-3 space-y-2.5">
@@ -76,7 +76,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-neutral-800 pt-6 text-sm text-neutral-500 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-neutral-800 pt-6 text-sm text-neutral-400 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Tipu Sultan. All rights reserved.</p>
           <p>Built with Next.js</p>
         </div>

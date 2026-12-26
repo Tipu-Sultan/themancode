@@ -7,7 +7,7 @@ import ClientProvider from "./ClientProvider";
 import FooterWithRouteCheck from "./FooterWithRouteCheck";
 import { Analytics } from "@vercel/analytics/react"
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const SITE_URL = "https://themancode.vercel.app";
 const DESCRIPTION =

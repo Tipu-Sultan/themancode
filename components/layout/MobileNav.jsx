@@ -47,7 +47,7 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
               className={`flex min-w-[3.5rem] flex-col items-center rounded-xl px-2 py-1.5 transition-colors ${
                 active
                   ? 'bg-emerald-50 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
-                  : 'text-stone-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+                  : 'text-stone-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
               }`}
             >
               {iconMap[item.label]}
@@ -66,10 +66,12 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
         <Sheet>
           <SheetTrigger asChild>
             <button
+              type="button"
+              aria-label="Open menu"
               className={`flex min-w-[3.5rem] flex-col items-center rounded-xl px-2 py-1.5 transition-colors ${
                 menuActive
                   ? 'bg-emerald-50 font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400'
-                  : 'text-stone-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+                  : 'text-stone-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
               }`}
               onClick={() => setIsOpen(true)}
             >

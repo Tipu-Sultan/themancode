@@ -6,9 +6,12 @@ export const metadata = {
 };
 
 import ContactForm from "./ContactForm";
+import RecaptchaProvider from "./RecaptchaProvider";
 
 export default function Contact() {
   return (
-    <ContactForm/>
+    <RecaptchaProvider>
+      <ContactForm />
+    </RecaptchaProvider>
   );
 }

@@ -47,7 +47,7 @@ export default function ServicesSection() {
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="mb-10 md:mb-14"
         >
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-stone-500 dark:text-neutral-500">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-stone-600 dark:text-neutral-400">
             <span className="font-mono text-sm font-bold tracking-normal text-emerald-700 dark:text-emerald-400">
               03
             </span>

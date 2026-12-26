@@ -1,19 +1,10 @@
 'use client';
 
 import { SessionProvider } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
-import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
-const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-if (!siteKey) {
-  throw new Error('Please define the RECAPTCHA_SITE_KEY environment variable');
-}
 
+// Only the session lives here. reCAPTCHA used to wrap the whole site, which
+// loaded Google's script (and its cookies) on every page and hurt mobile
+// performance; it now wraps just the contact form (see app/contact/page.js).
 export default function ClientProvider({ children }) {
-  return (
-    <SessionProvider>
-      <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
-        {children}
-      </GoogleReCaptchaProvider>
-    </SessionProvider>
-  );
+  return <SessionProvider>{children}</SessionProvider>;
 }

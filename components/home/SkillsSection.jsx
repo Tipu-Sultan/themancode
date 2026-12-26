@@ -38,7 +38,7 @@ export default function SkillsSection() {
           transition={{ duration: 0.55, ease: 'easeOut' }}
           className="mb-10 md:mb-14"
         >
-          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-stone-500 dark:text-neutral-500">
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-stone-600 dark:text-neutral-400">
             <span className="font-mono text-sm font-bold tracking-normal text-emerald-700 dark:text-emerald-400">
               02
             </span>
@@ -81,7 +81,7 @@ export default function SkillsSection() {
                           <span className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
                             {skill.name}
                           </span>
-                          <span className="text-xs font-medium tabular-nums text-stone-500 dark:text-neutral-500">
+                          <span className="text-xs font-medium tabular-nums text-stone-600 dark:text-neutral-400">
                             {skill.level}%
                           </span>
                         </div>

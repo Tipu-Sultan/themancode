@@ -1,17 +1,20 @@
-import ContactSection from "@/components/home/ContactSection";
+import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
 import ProjectsServer from "@/components/home/ProjectServer";
-import ServicesSection from "@/components/home/ServicesSection";
-import SkillsSection from "@/components/home/SkillsSection";
+
+// Below-the-fold sections load after the hero, keeping first paint light.
+const SkillsSection = dynamic(() => import("@/components/home/SkillsSection"));
+const ServicesSection = dynamic(() => import("@/components/home/ServicesSection"));
+const ContactSection = dynamic(() => import("@/components/home/ContactSection"));
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FAF9F6] text-neutral-900 dark:bg-neutral-950 dark:text-white">
+    <div className="min-h-screen bg-[#FAF9F6] text-neutral-900 dark:bg-neutral-950 dark:text-white">
       <HeroSection />
       <ProjectsServer />
       <SkillsSection />
       <ServicesSection />
       <ContactSection />
-    </main>
+    </div>
   );
 }
