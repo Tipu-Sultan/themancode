@@ -54,7 +54,7 @@ export default function SkillsSection() {
 
   const SkillBadge = ({ skill }) => (
     <motion.div variants={itemVariants}>
-      <span className="bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 px-3 py-1.5 rounded-full text-sm font-medium inline-flex items-center gap-2 shadow-md hover:shadow-lg hover:bg-indigo-200 dark:hover:bg-indigo-800 transition-all duration-300">
+      <span className="inline-flex items-center rounded-full border border-border bg-muted/40 px-3 py-1.5 text-sm font-medium">
         {skill.name}
         <span className="bg-indigo-500 text-white px-2 py-0.5 rounded-full text-xs font-semibold">
           {skill.level}%
@@ -74,11 +74,11 @@ export default function SkillsSection() {
           className="text-center mb-10 md:mb-14"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
-            Technical Expertise
+            Skills
           </h2>
-          <div className="h-1 w-24 bg-gradient-to-r from-primary to-transparent rounded-full mx-auto my-4" />
+          <div className="mx-auto my-4 h-[3px] w-16 rounded-full bg-emerald-600" />
           <p className="mt-3 text-gray-600 dark:text-gray-300 text-base sm:text-lg max-w-2xl mx-auto">
-            Comprehensive skill set across modern web development technologies
+            Tools I use day to day to build and ship web apps.
           </p>
         </motion.div>
 
@@ -86,11 +86,11 @@ export default function SkillsSection() {
           {Object.entries(skillCategories).map(([category, skills]) => (
             <Card
               key={category}
-              className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+              className="rounded-xl border border-border bg-card shadow-none"
             >
               <CardContent className="p-6">
                 <div className="flex justify-between items-center mb-5">
-                  <h3 className="text-xl font-semibold capitalize text-indigo-600 dark:text-indigo-300">
+                  <h3 className="text-lg font-semibold capitalize">
                     {category}
                   </h3>
                   <span className="text-sm font-medium text-gray-500 dark:text-gray-400">

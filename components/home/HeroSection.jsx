@@ -51,29 +51,21 @@ export default function HeroSection() {
       icon: Github,
       href: "https://github.com/Tipu-Sultan?tab=repositories",
       label: "GitHub",
-      followers: "1.2k",
-      color: "text-purple-500",
     },
     {
       icon: Linkedin,
       href: "https://www.linkedin.com/in/tipu-sultan-47b4221b4/",
       label: "LinkedIn",
-      followers: "850",
-      color: "text-blue-500",
     },
     {
       icon: Instagram,
       href: "https://www.instagram.com/pathan__sultan/",
       label: "Instagram",
-      followers: "774",
-      color: "text-cyan-500",
     },
     {
       icon: Mail,
       href: "mailto:teepukhan729@gmail.com",
       label: "Email",
-      followers: null,
-      color: "text-green-500",
     },
   ];
 
@@ -81,8 +73,8 @@ export default function HeroSection() {
     {
       text: "Software Developer",
       color:
-        "bg-blue-500/20 text-blue-600 dark:bg-blue-400/30 dark:text-blue-300",
-      position: "-top-6 -left-6",
+        "border border-border bg-background text-foreground",
+      position: "-top-8 left-0 md:-left-6",
       rotate: "-12deg",
     },
     // { text: 'Tech Enthusiast', color: 'bg-purple-500/20 text-purple-600 dark:bg-purple-400/30 dark:text-purple-300', position: 'top-20 -right-4', rotate: '8deg' },
@@ -110,11 +102,6 @@ export default function HeroSection() {
 
   return (
     <section className="relative py-12 md:py-20 lg:py-28 bg-background overflow-hidden">
-      {/* Background Decorations */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-20 -left-20 w-64 h-64 bg-gradient-to-br from-purple-500/20 to-blue-500/20 dark:from-purple-400/30 dark:to-blue-400/30 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-gradient-to-tr from-pink-500/20 to-yellow-500/20 dark:from-pink-400/30 dark:to-yellow-400/30 rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -153,10 +140,10 @@ export default function HeroSection() {
                 animate="animate"
                 className="relative inline-block"
               >
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 dark:from-pink-400 dark:via-purple-400 dark:to-blue-400 px-3 py-1 rounded-lg shadow-lg font-extrabold italic">
+                <span className="font-extrabold text-foreground">
                   Tipu Sultan
                 </span>
-                <span className="absolute -bottom-2 left-0 w-full h-2 bg-gradient-to-r from-pink-500 to-blue-500 dark:from-pink-400 dark:to-blue-400 rounded-full opacity-50 animate-pulse" />
+                <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-emerald-600" />
               </motion.span>
             </motion.h1>
 
@@ -176,13 +163,7 @@ export default function HeroSection() {
                       variants={splitTextVariants}
                       initial="initial"
                       animate="animate"
-                      className={`inline-block ${
-                        index === 0
-                          ? "text-blue-500 dark:text-blue-400"
-                          : index === 1
-                          ? "text-green-500 dark:text-green-400"
-                          : "text-purple-500 dark:text-purple-400"
-                      }`}
+                      className="inline-block text-muted-foreground"
                     >
                       {char === " " ? "\u00A0" : char}
                     </motion.span>
@@ -198,13 +179,13 @@ export default function HeroSection() {
               transition={{ delay: 0.3, duration: 0.5 }}
               className="text-base sm:text-lg md:text-xl text-muted-foreground dark:text-muted-foreground max-w-md mx-auto md:mx-0"
             >
-              Building{" "}
-              <span className="text-yellow-500 dark:text-yellow-400">
+              I build{" "}
+              <span className="font-semibold text-foreground">
                 modern
               </span>{" "}
               and{" "}
-              <span className="text-pink-500 dark:text-pink-400">scalable</span>{" "}
-              solutions
+              <span className="font-semibold text-foreground">scalable</span>{" "}
+              web apps with Next.js and the MERN stack.
             </motion.p>
 
             {/* Buttons */}
@@ -216,7 +197,7 @@ export default function HeroSection() {
             >
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 dark:from-blue-400 dark:to-purple-400 dark:hover:from-blue-500 dark:hover:to-purple-500 text-white rounded-full px-6 shadow-lg hover:shadow-xl transition-all duration-300"
+                className="rounded-full bg-neutral-900 px-6 text-white hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
               >
                 <Link
                   href="/projects"
@@ -231,7 +212,7 @@ export default function HeroSection() {
               <Button
                 variant="outline"
                 size="lg"
-                className="rounded-full px-6 text-base sm:text-lg border-pink-500 dark:border-pink-400 text-pink-500 dark:text-pink-400 hover:bg-pink-500/10 dark:hover:bg-pink-400/10 transition-all duration-300"
+                className="rounded-full px-6 text-base sm:text-lg"
               >
                 <Link href="/contact">Let's Connect</Link>
               </Button>
@@ -278,50 +259,13 @@ export default function HeroSection() {
                   rel="noopener noreferrer"
                   whileHover={{ y: -4, scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`flex items-center gap-2 p-2 rounded-lg bg-muted/20 dark:bg-muted-foreground/10 hover:bg-${
-                    social.color.split("-")[1]
-                  }-100/20 border border-muted/30 dark:border-muted-foreground/20 hover:border-${
-                    social.color.split("-")[1]
-                  }-400/40 transition-all duration-300 shadow-sm hover:shadow-md`}
+                  className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm transition-colors hover:bg-muted"
                   transition={{ delay: index * 0.1 }}
                 >
-                  <social.icon
-                    className={`w-5 h-5 ${
-                      social.color
-                    } dark:${social.color.replace(
-                      "500",
-                      "400"
-                    )} group-hover:${social.color.replace(
-                      "500",
-                      "600"
-                    )} dark:group-hover:${social.color.replace("500", "500")}`}
-                  />
-                  <span
-                    className={`text-sm font-medium ${
-                      social.color
-                    } dark:${social.color.replace(
-                      "500",
-                      "400"
-                    )} group-hover:${social.color.replace(
-                      "500",
-                      "600"
-                    )} dark:group-hover:${social.color.replace("500", "500")}`}
-                  >
+                  <social.icon className="h-4 w-4" aria-hidden="true" />
+                  <span className="text-sm font-medium">
                     {social.label}
                   </span>
-                  {social.followers && (
-                    <span
-                      className={`text-xs ${
-                        social.color
-                      } dark:${social.color.replace("500", "400")} bg-${
-                        social.color.split("-")[1]
-                      }-100/20 dark:bg-${
-                        social.color.split("-")[1]
-                      }-400/20 px-1.5 py-0.5 rounded-full`}
-                    >
-                      {social.followers}
-                    </span>
-                  )}
                 </motion.a>
               ))}
             </motion.div>

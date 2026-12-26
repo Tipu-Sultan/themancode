@@ -25,7 +25,7 @@ export default function ProjectsClient({ projects }) {
   const displayedProjects = projects?.slice(0, 3); // Limit to 6 projects
 
   return (
-    <section className="py-12 md:py-16 bg-gradient-to-br from-background via-muted/10 to-background">
+    <section className="py-12 md:py-16 ">
       <div className="container max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <motion.div
@@ -37,9 +37,9 @@ export default function ProjectsClient({ projects }) {
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight">
             My Projects
           </h1>
-          <div className="h-1 w-24 bg-gradient-to-r from-primary to-transparent rounded-full mx-auto my-4" />
+          <div className="mx-auto my-4 h-[3px] w-16 rounded-full bg-emerald-600" />
           <p className="text-sm sm:text-base text-muted-foreground dark:text-muted-foreground max-w-2xl mx-auto">
-            Discover my vibrant and innovative creations
+            A few things I have built recently.
           </p>
         </motion.div>
 
@@ -55,7 +55,7 @@ export default function ProjectsClient({ projects }) {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="group overflow-hidden rounded-xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                <Card className="group overflow-hidden rounded-xl shadow-none transition-transform duration-300 hover:-translate-y-1">
                   <div className="relative h-40 sm:h-48">
                     <Image
                       src={project.image}

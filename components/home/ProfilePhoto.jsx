@@ -58,7 +58,7 @@ export default function ProfilePhoto() {
   const glare = useTransform(
     [glareX, glareY],
     ([x, y]) =>
-      `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.38), rgba(255,255,255,0) 55%)`
+      `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.18), rgba(255,255,255,0) 55%)`
   );
 
   // Parallax layers: glow ring leans one way, sticker the other.
@@ -151,7 +151,7 @@ export default function ProfilePhoto() {
       <motion.div
         aria-hidden="true"
         style={{ x: glowX, y: glowY }}
-        className="absolute -inset-3 rounded-full bg-gradient-to-br from-yellow-500/25 via-pink-500/25 to-purple-500/25 dark:from-yellow-400/35 dark:via-pink-400/35 dark:to-purple-400/35 blur-xl animate-pulse"
+        className="absolute -inset-2 rounded-full bg-emerald-600/10 blur-xl"
       />
 
       {/* Idle float wrapper (breathing) — separate from the tilt layer */}
@@ -171,7 +171,7 @@ export default function ProfilePhoto() {
           className="relative w-full h-full rounded-full"
         >
           {/* Gradient ring */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 dark:from-blue-400 dark:via-purple-400 dark:to-pink-400 p-[5px]">
+          <div className="absolute inset-0 rounded-full border border-border bg-background p-[5px] shadow-sm">
             <div className="relative w-full h-full rounded-full overflow-hidden bg-background">
               {/* Photo, slightly oversized so its counter-drift never
                   reveals an edge inside the circle */}
@@ -205,9 +205,9 @@ export default function ProfilePhoto() {
         animate={{ opacity: 1, rotate: 8, scale: 1 }}
         transition={{ delay: 0.3, duration: 0.5, type: "spring", bounce: 0.4 }}
         style={{ x: stickerX, y: stickerY }}
-        className="absolute -bottom-2 -right-2 bg-yellow-500/20 dark:bg-yellow-400/30 text-yellow-600 dark:text-yellow-300 px-3 py-1 rounded-lg shadow-md z-20"
+        className="absolute -bottom-2 right-2 z-20 rounded-full border border-border bg-background px-3 py-1 shadow-sm"
       >
-        <span className="text-xs font-semibold">Available!</span>
+        <span className="text-xs font-medium">Available for work</span>
       </motion.div>
     </div>
   );

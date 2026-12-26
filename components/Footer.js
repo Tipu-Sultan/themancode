@@ -1,51 +1,37 @@
-// components/Footer.jsx
+// components/Footer.js
 import { Github, Instagram, Linkedin } from "lucide-react";
+
+const socials = [
+  { href: "https://github.com/Tipu-Sultan?tab=repositories", label: "GitHub", Icon: Github },
+  { href: "https://www.linkedin.com/in/tipu-sultan-47b4221b4/", label: "LinkedIn", Icon: Linkedin },
+  { href: "https://instagram.com/pathan__sultan", label: "Instagram", Icon: Instagram },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t py-8 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white relative z-60">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          {/* Left Section - Branding */}
-          <div className="text-center md:text-left">
-            <h3 className="text-lg font-semibold tracking-wide">
-              Tipu Sultan
-            </h3>
-            <p className="text-sm text-gray-300 mt-1">
-              © {new Date().getFullYear()} Portfolio. All rights reserved.
+    <footer className="mt-auto w-full border-t bg-neutral-950 text-neutral-100">
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
+          <div>
+            <p className="text-base font-semibold">Tipu Sultan</p>
+            <p className="mt-1 text-sm text-neutral-400">
+              © {new Date().getFullYear()} Tipu Sultan. All rights reserved.
             </p>
           </div>
-
-          {/* Right Section - Social Links */}
-          <div className="flex gap-8">
-            <a
-              href="https://github.com/Tipu-Sultan?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-sm font-medium hover:text-yellow-400 transition-all duration-300"
-            >
-              <Github />
-              GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/tipu-sultan-47b4221b4/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-sm font-medium hover:text-yellow-400 transition-all duration-300"
-            >
-              <Linkedin />
-              LinkedIn
-            </a>
-            <a
-              href="https://instagram.com/pathan__sultan"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-sm font-medium hover:text-yellow-400 transition-all duration-300"
-            >
-              <Instagram />
-              Instagram
-            </a>
-          </div>
+          <nav aria-label="Social links" className="flex flex-wrap justify-center gap-x-6 gap-y-3">
+            {socials.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-white"
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

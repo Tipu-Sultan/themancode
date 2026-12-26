@@ -18,7 +18,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${inter.className} min-h-screen flex flex-col`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -29,7 +29,8 @@ export default function RootLayout({ children }) {
           <ClientProvider>
             <Toaster />
             <Navbar />
-            <main className="min-h-screen">{children}</main>
+            <main className="flex-1 w-full">{children}</main>
+            <FooterWithRouteCheck />
           </ClientProvider>
         </ThemeProvider>
       </body>
