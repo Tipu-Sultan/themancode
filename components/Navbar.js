@@ -53,7 +53,6 @@ export default function Navbar() {
     { href: '/projects', label: 'Projects' },
     { href: '/blog', label: 'Blog' },
     { href: '/snippets', label: 'Snippets' },
-    { href: '/videos', label: 'Videos' },
     { href: '/contact', label: 'Contact' },
   ];
 
@@ -92,7 +91,7 @@ export default function Navbar() {
                     <DropdownMenuTrigger asChild>
                       <Avatar className="cursor-pointer hover:ring-2 hover:ring-primary transition-all">
                         <AvatarImage
-                          src={session?.user?.image || '/avatar.jpg'}
+                          src={session?.user?.image || undefined}
                           alt="Profile"
                         />
                         <AvatarFallback>

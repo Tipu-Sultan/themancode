@@ -8,6 +8,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { Trash2, Loader2 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -19,6 +29,7 @@ export default function BlogList() {
   const [blogs, setBlogs] = useState([]); // Changed to `blogs`
   const [loading, setLoading] = useState(true);
   const [deletingId, setDeletingId] = useState(null); // Renamed for clarity
+  const [blogToDelete, setBlogToDelete] = useState(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -41,7 +52,6 @@ export default function BlogList() {
   }, [toast]);
 
   const handleDelete = async (blogId) => {
-    if (!confirm('Are you sure you want to delete this blog?')) return;
 
     setDeletingId(blogId);
     try {
@@ -51,7 +61,7 @@ export default function BlogList() {
       const data = await res.json();
 
       if (res.ok) {
-        setBlogs(blogs.filter(blog => blog._id !== blogId)); // Corrected to `blogs`
+        setBlogs((prev) => prev.filter(blog => blog._id !== blogId));
         toast({ title: 'Success', description: 'Blog deleted successfully!' });
       } else {
         toast({ title: 'Error', description: data.message || 'Failed to delete blog', variant: 'destructive' });
@@ -90,21 +100,22 @@ export default function BlogList() {
           >
             <Card>
               <CardContent className="p-6">
-                <div className="flex justify-between items-center">
-                  <div>
+                <div className="flex justify-between items-center gap-4">
+                  <div className="min-w-0 break-words">
                     <h2 className="text-xl font-semibold">{blog.title}</h2>
                     <p className="text-muted-foreground">{blog.excerpt.slice(0, 47) + "..."}</p> {/* Changed `description` to `excerpt` */}
                     <p className="text-sm text-muted-foreground">Category: {blog.category}</p>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex shrink-0 gap-2">
                     <Link href={`/admin/blogs/${blog._id}`}> {/* Corrected edit path */}
                       <Button variant="outline">Edit</Button>
                     </Link>
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={() => handleDelete(blog._id)}
+                      onClick={() => setBlogToDelete(blog)}
                       disabled={deletingId === blog._id}
+                      aria-label={`Delete blog: ${blog.title}`}
                     >
                       {deletingId === blog._id ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -119,6 +130,36 @@ export default function BlogList() {
           </motion.div>
         ))
       )}
+
+      <AlertDialog
+        open={!!blogToDelete}
+        onOpenChange={(open) => {
+          if (!open) setBlogToDelete(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this blog?</AlertDialogTitle>
+            <AlertDialogDescription>
+              &ldquo;{blogToDelete?.title}&rdquo; will be permanently deleted. This
+              action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const blogId = blogToDelete?._id;
+                setBlogToDelete(null);
+                if (blogId) handleDelete(blogId);
+              }}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

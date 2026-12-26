@@ -1,7 +1,7 @@
-import AcademicSections from "@/components/home/AcademicSections";
 import ContactSection from "@/components/home/ContactSection";
 import HeroSection from "@/components/home/HeroSection";
 import ProjectsServer from "@/components/home/ProjectServer";
+import ServicesSection from "@/components/home/ServicesSection";
 import SkillsSection from "@/components/home/SkillsSection";
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
       <HeroSection />
       <ProjectsServer />
       <SkillsSection />
-      {/* <AcademicSections /> */}
+      <ServicesSection />
       <ContactSection />
     </main>
   );

@@ -190,8 +190,9 @@ export default function HeroSection() {
                   <a
                     key={label}
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                     aria-label={label}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 bg-white text-neutral-700 transition hover:-translate-y-0.5 hover:border-emerald-700 hover:text-emerald-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
                   >

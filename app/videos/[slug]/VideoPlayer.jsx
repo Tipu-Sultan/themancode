@@ -10,6 +10,16 @@ import { toast } from '@/hooks/use-toast';
 import { CldVideoPlayer } from 'next-cloudinary';
 import 'cloudinary-video-player/cld-video-player.min.css';
 import { ErrorBoundary } from 'react-error-boundary';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -33,6 +43,7 @@ export default function VideoPlayer({ video, comments: initialComments, totalCom
   const [commentText, setCommentText] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(null);
+  const [commentToDelete, setCommentToDelete] = useState(null);
   const [localComments, setLocalComments] = useState(initialComments);
   const [commentPage, setCommentPage] = useState(1);
   const [hasMoreComments, setHasMoreComments] = useState(totalComments > initialComments.length);
@@ -87,7 +98,7 @@ export default function VideoPlayer({ video, comments: initialComments, totalCom
     }
   };
 
-  const handleDeleteComment = async (commentId) => {
+  const requestDeleteComment = (commentId) => {
     if (status === 'loading') return;
     if (!session) {
       return toast({
@@ -95,7 +106,11 @@ export default function VideoPlayer({ video, comments: initialComments, totalCom
         variant: 'destructive',
       });
     }
-    if (!confirm('Are you sure you want to delete this comment?')) return;
+    setCommentToDelete(commentId);
+  };
+
+  const handleDeleteComment = async (commentId) => {
+    if (!session) return;
 
     try {
       setIsDeleting(commentId);
@@ -287,20 +302,20 @@ export default function VideoPlayer({ video, comments: initialComments, totalCom
                 key={comment._id}
                 className="flex justify-between items-start p-4 bg-background rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
               >
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-primary">{comment.username}</span>
                     <span className="text-sm text-muted-foreground">
                       • {new Date(comment.createdAt).toLocaleDateString()}
                     </span>
                   </div>
-                  <p className="text-base text-foreground mt-2">{comment.text}</p>
+                  <p className="mt-2 break-words text-base text-foreground">{comment.text}</p>
                 </div>
                 {session?.user?.id === comment.userId && (
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => handleDeleteComment(comment._id)}
+                    onClick={() => requestDeleteComment(comment._id)}
                     disabled={isDeleting === comment._id || status === 'loading'}
                     className="text-red-500 hover:text-red-600 hover:bg-red-50 ml-3 transition-colors duration-200"
                     aria-label="Delete comment"
@@ -352,6 +367,36 @@ export default function VideoPlayer({ video, comments: initialComments, totalCom
           </Button>
         </div>
       </div>
+
+      <AlertDialog
+        open={!!commentToDelete}
+        onOpenChange={(open) => {
+          if (!open) setCommentToDelete(null);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this comment?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Your comment will be permanently deleted. This action cannot be
+              undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const commentId = commentToDelete;
+                setCommentToDelete(null);
+                if (commentId) handleDeleteComment(commentId);
+              }}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </motion.div>
   );
 }

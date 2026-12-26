@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Home, Folder, Book, Code, Mail, Menu, User, Shield, MenuIcon, Video } from 'lucide-react';
+import { Home, Folder, Book, Code, Mail, User, Shield, MenuIcon } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
@@ -21,7 +21,6 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
     Projects: <Folder className="h-5 w-5" />,
     Blog: <Book className="h-5 w-5" />,
     Snippets: <Code className="h-5 w-5" />,
-    Videos: <Video className="h-5 w-5" />,
     Contact: <Mail className="h-5 w-5" />,
   };
 
@@ -38,7 +37,7 @@ export default function MobileNav({ navItems, setIsOpen, user }) {
     >
       <div className="flex items-center justify-around px-1 py-2">
         {/* Main Navigation Items */}
-        {navItems.slice(0, 5).map((item) => {
+        {navItems.slice(0, 4).map((item) => {
           const active = isActive(item.href);
           return (
             <Link

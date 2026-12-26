@@ -62,7 +62,7 @@ export default function DesktopNav({ navItems,user,status,handleSignIn,setShowSi
               <DropdownMenuTrigger asChild>
                 <Avatar className="cursor-pointer hover:ring-2 hover:ring-primary transition-all">
                   <AvatarImage 
-                    src={user?.image || '/avatar.jpg'} 
+                    src={user?.image || undefined} 
                     alt="Profile" 
                   />
                   <AvatarFallback>

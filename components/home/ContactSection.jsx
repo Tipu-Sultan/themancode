@@ -6,7 +6,8 @@ import Link from 'next/link';
 import { ArrowRight, Mail, Phone, MessageSquare, Video } from 'lucide-react';
 
 export default function ContactSection() {
-  const phoneNumber = '9919408817';
+  // wa.me and tel: both need the country code.
+  const phoneNumber = '919919408817';
   const email = 'themancode7@gmail.com';
 
   const outlineClass =
@@ -36,7 +37,7 @@ export default function ContactSection() {
           <div className="relative">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] text-neutral-400">
               <span className="font-mono text-sm font-bold tracking-normal text-emerald-400">
-                03
+                04
               </span>
               <span className="h-px w-10 bg-neutral-700" />
               Contact
@@ -73,7 +74,7 @@ export default function ContactSection() {
               </Button>
 
               <Button asChild size="lg" variant="outline" className={outlineClass}>
-                <a href={`tel:${phoneNumber}`}>
+                <a href={`tel:+${phoneNumber}`}>
                   <Phone className="mr-2 h-4 w-4" /> Call Me
                 </a>
               </Button>
@@ -88,7 +89,7 @@ export default function ContactSection() {
                 <a
                   href={`https://meet.google.com/new?email=${email}`}
                   target="_blank"
-                  rel="noopener bothreferrer"
+                  rel="noopener noreferrer"
                 >
                   <Video className="mr-2 h-4 w-4" /> Schedule a Meet
                 </a>
