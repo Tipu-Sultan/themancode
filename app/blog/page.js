@@ -3,6 +3,8 @@ import BlogList from './BlogList';
 import { getAllBlogs } from '@/lib/server/client/blogApi';
 import BlogSkeleton from './BlogSkeleton';
 
+export const revalidate = 300;
+
 export default async function BlogPage() {
   const blogsData = await getAllBlogs();
 

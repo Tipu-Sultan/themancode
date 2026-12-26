@@ -1,4 +1,4 @@
-export const revalidate = 60; // Revalidate every 60 seconds
+export const revalidate = 300;
 
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';

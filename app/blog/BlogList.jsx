@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Calendar, Clock, Tag, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
+import PendingLink from '@/components/PendingLink';
 import { usePathname, useRouter } from 'next/navigation';
 
 const fadeInUp = {
@@ -103,7 +103,7 @@ export default function BlogList({ blogsData }) {
                 </div>
               </CardHeader>
               <CardContent className="flex-1 flex flex-col p-4">
-                <Link href={`/blog/${blog.category.toLowerCase().replace(/\s+/g, '-')}/${blog.slug}`}>
+                <PendingLink href={`/blog/${blog.category.toLowerCase().replace(/\s+/g, '-')}/${blog.slug}`}>
                   <div className="flex items-center gap-4 text-sm text-muted-foreground mb-3">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-4 h-4" />
@@ -117,7 +117,7 @@ export default function BlogList({ blogsData }) {
                   <h2 className="text-xl font-semibold mb-2 hover:text-primary transition-colors">
                     {blog.title}
                   </h2>
-                </Link>
+                </PendingLink>
                 <p className="text-muted-foreground text-sm flex-1">{blog.excerpt}</p>
                 <div className="flex flex-wrap gap-2 mt-4">
                   {blog.tags.map(tag => (

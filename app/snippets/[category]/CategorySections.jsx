@@ -2,7 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import PendingLink from '@/components/PendingLink';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -22,7 +22,7 @@ export default function CategorySections({ sections, categoryData, category }) {
           viewport={{ once: true }}
           transition={{ delay: index * 0.1 }}
         >
-          <Link href={`/snippets/${category}/${section.toLowerCase().replace(/\s+/g, '-')}`}>
+          <PendingLink href={`/snippets/${category}/${section.toLowerCase().replace(/\s+/g, '-')}`}>
             <div className="p-6 bg-card border border-border rounded-lg hover:bg-muted/50 transition-colors">
               <h2 className="text-xl font-semibold text-foreground">
                 {section}
@@ -31,7 +31,7 @@ export default function CategorySections({ sections, categoryData, category }) {
                 {categoryData[section].length} snippet{categoryData[section].length !== 1 ? 's' : ''}
               </p>
             </div>
-          </Link>
+          </PendingLink>
         </motion.div>
       ))}
     </div>

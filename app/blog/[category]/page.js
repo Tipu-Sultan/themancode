@@ -2,7 +2,18 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { getBlogsByCategory } from '@/lib/server/client/blogApi';
+import { getAllBlogs, getBlogsByCategory } from '@/lib/server/client/blogApi';
+
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const blogs = await getAllBlogs();
+    return [...new Set(blogs.map((b) => b.category.toLowerCase().replace(/\s+/g, '-')))].map((category) => ({ category }));
+  } catch {
+    return [];
+  }
+}
 import BlogCategoryList from './BlogCategoryList';
 import BlogSkeleton from '../BlogSkeleton';
 

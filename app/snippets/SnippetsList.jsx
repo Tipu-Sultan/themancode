@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Link from 'next/link';
+import PendingLink from '@/components/PendingLink';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -48,7 +48,7 @@ export default function SnippetsList({ categories, snippetsData }) {
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
           >
-            <Link href={`/snippets/${category.toLowerCase().replace(/\s+/g, '-')}`}>
+            <PendingLink href={`/snippets/${category.toLowerCase().replace(/\s+/g, '-')}`}>
               <div className="p-6 bg-card border border-border rounded-lg hover:bg-muted/50 transition-colors hover:shadow-lg hover:-translate-y-1">
                 <h2 className="text-xl font-semibold text-foreground">
                   {category}
@@ -57,7 +57,7 @@ export default function SnippetsList({ categories, snippetsData }) {
                   {Object.keys(snippetsData[category]).length} section{Object.keys(snippetsData[category]).length !== 1 ? 's' : ''}
                 </p>
               </div>
-            </Link>
+            </PendingLink>
           </motion.div>
         ))}
       </div>

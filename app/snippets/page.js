@@ -3,6 +3,8 @@ import { getAllSnippets } from '@/lib/server/client/api';
 import SnippetSkeleton from './SnippetSkeleton';
 import SnippetsList from './SnippetsList';
 
+export const revalidate = 300;
+
 export default async function SnippetsPage() {
   const snippetsData = await getAllSnippets();
   const categories = Object.keys(snippetsData);

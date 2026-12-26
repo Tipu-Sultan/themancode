@@ -2,7 +2,23 @@
 import { Suspense } from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { getSnippetsBySection } from '@/lib/server/client/api';
+import { getAllSnippets, getSnippetsBySection } from '@/lib/server/client/api';
+
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const data = await getAllSnippets();
+    return Object.entries(data).flatMap(([category, sections]) =>
+      Object.keys(sections).map((section) => ({
+        category: category.toLowerCase().replace(/\s+/g, '-'),
+        slug: section.toLowerCase().replace(/\s+/g, '-'),
+      }))
+    );
+  } catch {
+    return [];
+  }
+}
 import { SnippetDetailSkeleton } from '../../SnippetSkeleton';
 import SnippetList from './SnippetList';
 import SectionHeader from './SectionHeader'; // New client component

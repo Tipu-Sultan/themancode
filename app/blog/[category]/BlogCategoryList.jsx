@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Calendar, Clock, Tag } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
+import PendingLink from '@/components/PendingLink';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -38,11 +38,11 @@ export default function BlogCategoryList({ blogsData, category }) {
                   {blog.readTime}
                 </span>
               </div>
-              <Link href={`/blog/${category}/${blog.slug}`}>
+              <PendingLink href={`/blog/${category}/${blog.slug}`}>
                 <h2 className="text-xl font-semibold mb-2 hover:text-primary transition-colors">
                   {blog.title}
                 </h2>
-              </Link>
+              </PendingLink>
               <p className="text-muted-foreground text-sm flex-1">{blog.excerpt}</p>
               <div className="flex flex-wrap gap-2 mt-4">
                 {blog.tags.map(tag => (
