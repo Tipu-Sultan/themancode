@@ -20,6 +20,19 @@ export async function generateStaticParams() {
   }
 }
 import { SnippetDetailSkeleton } from '../../SnippetSkeleton';
+
+export async function generateMetadata({ params }) {
+  const section = params.slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+  const category = params.category.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+  const title = `${section} snippets`;
+  const description = `${section} code snippets (${category}) by Tipu Sultan — copy-ready examples with explanations.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/snippets/${params.category}/${params.slug}` },
+    openGraph: { title: `${title} | Tipu Sultan`, description, url: `/snippets/${params.category}/${params.slug}` },
+  };
+}
 import SnippetList from './SnippetList';
 import SectionHeader from './SectionHeader'; // New client component
 

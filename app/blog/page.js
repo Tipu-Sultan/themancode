@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Blog",
+  description: "Articles by Tipu Sultan on web development, Next.js, React Native, Laravel, PHP and full-stack development.",
+  alternates: { canonical: "/blog" },
+  openGraph: { title: "Blog | Tipu Sultan", description: "Articles by Tipu Sultan on web development, Next.js, React Native, Laravel, PHP and full-stack development.", url: "/blog" },
+};
+
 import { Suspense } from 'react';
 import BlogList from './BlogList';
 import { getAllBlogs } from '@/lib/server/client/blogApi';

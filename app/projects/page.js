@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Projects",
+  description: "Web and mobile projects by Tipu Sultan built with Next.js, React Native, MERN stack, Laravel and PHP.",
+  alternates: { canonical: "/projects" },
+  openGraph: { title: "Projects | Tipu Sultan", description: "Web and mobile projects by Tipu Sultan built with Next.js, React Native, MERN stack, Laravel and PHP.", url: "/projects" },
+};
+
 export const revalidate = 300;
 
 import { Suspense } from 'react';

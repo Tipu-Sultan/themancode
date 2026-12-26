@@ -17,9 +17,9 @@ import ProfilePhoto from "@/components/home/ProfilePhoto";
 
 const roles = [
   "Next.js apps",
+  "React Native apps",
+  "Laravel & PHP apps",
   "MERN stack apps",
-  "scalable web apps",
-  "modern web products",
 ];
 
 const socials = [
@@ -45,7 +45,7 @@ const socials = [
   },
 ];
 
-const stack = ["Next.js", "React", "Node.js", "MongoDB"];
+const stack = ["Next.js", "React Native", "Laravel", "PHP", "Node.js", "MongoDB"];
 
 const rise = {
   initial: { opacity: 0, y: 24 },
@@ -147,7 +147,8 @@ export default function HeroSection() {
               <span className="font-semibold text-neutral-900 dark:text-white">
                 scalable
               </span>{" "}
-              web apps with Next.js and the MERN stack.
+              web and mobile apps with Next.js, React Native, Laravel and
+              the MERN stack.
             </motion.p>
 
             <motion.div

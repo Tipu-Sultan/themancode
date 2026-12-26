@@ -1,3 +1,10 @@
+export const metadata = {
+  title: "Code Snippets",
+  description: "Reusable code snippets by Tipu Sultan for Next.js, React, React Native, Laravel, PHP and JavaScript.",
+  alternates: { canonical: "/snippets" },
+  openGraph: { title: "Code Snippets | Tipu Sultan", description: "Reusable code snippets by Tipu Sultan for Next.js, React, React Native, Laravel, PHP and JavaScript.", url: "/snippets" },
+};
+
 import { Suspense } from 'react';
 import { getAllSnippets } from '@/lib/server/client/api';
 import SnippetSkeleton from './SnippetSkeleton';

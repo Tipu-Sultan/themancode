@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { ArrowRight, LayoutDashboard, Server, Shapes } from 'lucide-react';
+import { ArrowRight, LayoutDashboard, Server, Shapes, Smartphone } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const services = [
@@ -11,14 +11,21 @@ const services = [
     title: 'Web apps',
     description:
       'Full-stack web applications with Next.js and the MERN stack — from the first screen to the deployed product.',
-    tags: ['Next.js', 'React.js', 'MERN stack'],
+    tags: ['Next.js', 'React.js', 'MERN stack', 'Laravel', 'PHP'],
+  },
+  {
+    icon: Smartphone,
+    title: 'Mobile apps',
+    description:
+      'Cross-platform mobile apps with React Native — one codebase for Android and iOS, connected to the same backend as the web app.',
+    tags: ['React Native', 'Android', 'iOS'],
   },
   {
     icon: Server,
     title: 'APIs & backend',
     description:
       'Server-side logic and APIs that power the frontend, with databases designed around how the app actually uses its data.',
-    tags: ['Node.js', 'Express.js', 'Next.js API', 'MongoDB', 'MySQL'],
+    tags: ['Node.js', 'Express.js', 'Laravel', 'PHP', 'MongoDB', 'MySQL'],
   },
   {
     icon: Shapes,
@@ -57,7 +64,7 @@ export default function ServicesSection() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map(({ icon: Icon, title, description, tags }, index) => (
             <motion.div
               key={title}

@@ -18,6 +18,29 @@ export async function generateStaticParams() {
   }
 }
 import BlogPostContent from './BlogPostContent';
+
+export async function generateMetadata({ params }) {
+  try {
+    const blog = await getBlogBySlug(params.slug);
+    if (!blog) return { title: "Blog" };
+    const description = blog.excerpt || `${blog.title} — article by Tipu Sultan.`;
+    return {
+      title: blog.title,
+      description,
+      alternates: { canonical: `/blog/${params.category}/${params.slug}` },
+      openGraph: {
+        type: "article",
+        title: blog.title,
+        description,
+        url: `/blog/${params.category}/${params.slug}`,
+        images: blog.image ? [{ url: blog.image, alt: blog.title }] : undefined,
+      },
+      twitter: { card: "summary_large_image", title: blog.title, description },
+    };
+  } catch {
+    return { title: "Blog" };
+  }
+}
 import BlogSkeleton from '../../BlogSkeleton';
 
 export default async function BlogPostPage({ params }) {
